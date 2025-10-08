@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday!</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="celebration-bg"><div class="glow-orb"></div>
+<div class="glow-orb"></div>
+<div class="glow-orb"></div>
+<div class="glow-orb"></div>
+<div class="glow-orb"></div>
+    <canvas id="confetti-canvas"></canvas>
+
+    <div class="flower-animation"></div>
+
+    <div class="celebration-container">
+        <h1>Happy Birthday, [Luna]! 🥳</h1>
+        
+        <p class="love-message">
+            Wishing you the happiest of birthdays filled with love, laughter, and everything you wished for. You're an amazing person and I'm so lucky to have you in my life. Cheers to another fantastic year! Thank you for being my best friend , you're the best.
+            <br>
+            Love you so much.
+        </p>
+
+        <div class="photo-gallery">
+            <img src="images/photo1.jpg" alt="A lovely memory" class="photo">
+            <img src="images/photo2.jpg" alt="Another great moment" class="photo">
+            <img src="images/photo3.jpg" alt="Best times together" class="photo">
+        </div>
+
+        <img src="images/cat.gif" alt="Cheering Cat" class="cheering-cat">
+    </div>
+
+    <audio src="music/birthday-song.mp3" autoplay loop>
+        Your browser does not support the audio element.
+    </audio>
+
+    <script src="https://cdn.jsdelivr.net/npm/confetti-js@0.0.18/dist/index.min.js"></script>
+    <script>
+        // Start the confetti
+        var confettiSettings = { target: 'confetti-canvas' };
+        var confetti = new ConfettiGenerator(confettiSettings);
+        confetti.render();
+
+        // A small trick to help with browser autoplay policies for music
+        document.body.addEventListener('click', function() {
+            document.querySelector('audio').play();
+        }, { once: true });
+    </script>
+</body>
+</html>

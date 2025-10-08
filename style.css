@@ -1,0 +1,232 @@
+/* Import a fun font from Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;700&display=swap');
+
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(45deg, #ff9a9e 0%, #fad0c4 99%, #fad0c4 100%);
+    overflow: hidden; /* Hide scrollbars */
+}
+
+/* --- Welcome Page Styling --- */
+.welcome-container {
+    text-align: center;
+    background-color: rgba(255, 255, 255, 0.8);
+    padding: 40px 60px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.welcome-container h1 {
+    font-family: 'Pacifico', cursive;
+    font-size: 3em;
+    color: #ff69b4; /* Hot Pink */
+    text-shadow: 2px 2px 5px rgba(0,0,0,0.1); /* Subtle shadow */
+}
+
+#nextButton {
+    padding: 15px 30px;
+    font-size: 1.2em;
+    font-weight: bold;
+    color: white;
+    background: linear-gradient(45deg, #ff69b4, #f8a1d1);
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 5px 15px rgba(255, 105, 180, 0.5); /* Glow effect */
+}
+
+#nextButton:hover {
+    transform: scale(1.1);
+    box-shadow: 0 8px 25px rgba(255, 105, 180, 0.8); /* Enhanced glow on hover */
+}
+
+/* --- Celebration Page Styling --- */
+.celebration-container {
+    text-align: center;
+    padding: 30px;
+    background-color: rgba(255, 255, 255, 0.7);
+    border-radius: 25px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    max-width: 900px;
+    margin: 20px;
+}
+
+.celebration-container h1 {
+    font-family: 'Pacifico', cursive;
+    font-size: 3.5em;
+    color: #e91e63;
+    text-shadow: 0 0 10px #e91e63, 0 0 20px #e91e63, 0 0 30px white; /* Glow effect */
+}
+
+.love-message {
+    font-size: 1.2em;
+    color: #333;
+    line-height: 1.6;
+    margin: 20px 0;
+}
+
+/* --- Photo Gallery --- */
+.photo-gallery {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+}
+
+.photo {
+    width: 250px;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 15px;
+    border: 5px solid white;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    animation: float 6s ease-in-out infinite; /* Floating animation */
+}
+
+.photo:nth-child(2) {
+    animation-delay: 2s; /* Stagger the animation */
+}
+.photo:nth-child(3) {
+    animation-delay: 4s; /* Stagger the animation */
+}
+
+.photo:hover {
+    transform: scale(1.1) rotate(5deg);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+}
+
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+    100% { transform: translateY(0px); }
+}
+
+/* --- Decorative Elements --- */
+#confetti-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1; /* Place behind everything */
+}
+
+.cheering-cat {
+    position: fixed;
+    bottom: 10px;
+    right: 10px;
+    width: 150px;
+    z-index: 100;
+}
+
+/* Flower and Glitter Animation Layer */
+.flower-animation {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('https://www.transparentpng.com/thumb/flower/FsT5g5-flower-transparent-image.png'), url('https://i.gifer.com/origin/20/203aef5131f420e98585a211333ab293_w200.gif');
+    background-size: 100px, 150px;
+    animation: fall 15s linear infinite;
+    z-index: -2;
+    opacity: 0.5;
+}
+
+@keyframes fall {
+    0% { background-position: 0% 0%, 10% 0%; }
+    100% { background-position: 150% 1200px, 110% 1200px; }
+}
+/* --- Background Sparkle/Glow Effect for Celebration Page --- */
+body.celebration-bg {
+    position: relative;
+    /* Ensure the body is a positioning context for absolute children */
+    overflow: hidden; /* Hide anything outside the body */
+}
+
+/* Base style for the glowing orbs */
+.glow-orb {
+    position: absolute;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0) 70%);
+    border-radius: 50%;
+    filter: blur(15px); /* Soften the glow */
+    opacity: 0; /* Start invisible */
+    animation: orb-sparkle 15s infinite ease-in-out;
+}
+
+/* Individual orb styles for different positions, sizes, and delays */
+.glow-orb:nth-child(1) {
+    top: 10%;
+    left: 15%;
+    width: 80px;
+    height: 80px;
+    animation-delay: 0s;
+}
+
+.glow-orb:nth-child(2) {
+    top: 50%;
+    right: 20%;
+    width: 120px;
+    height: 120px;
+    animation-delay: 3s;
+}
+
+.glow-orb:nth-child(3) {
+    bottom: 5%;
+    left: 40%;
+    width: 90px;
+    height: 90px;
+    animation-delay: 6s;
+}
+
+.glow-orb:nth-child(4) {
+    top: 25%;
+    right: 50%;
+    width: 100px;
+    height: 100px;
+    animation-delay: 9s;
+}
+
+.glow-orb:nth-child(5) {
+    bottom: 30%;
+    left: 10%;
+    width: 70px;
+    height: 70px;
+    animation-delay: 12s;
+}
+
+/* Keyframe animation for the glowing orbs */
+@keyframes orb-sparkle {
+    0% {
+        transform: translate(0, 0) scale(0.5);
+        opacity: 0;
+    }
+    25% {
+        transform: translate(20px, -20px) scale(1);
+        opacity: 0.7;
+    }
+    50% {
+        transform: translate(0, 20px) scale(0.8);
+        opacity: 0.5;
+    }
+    75% {
+        transform: translate(-20px, -10px) scale(1.1);
+        opacity: 0.8;
+    }
+    100% {
+        transform: translate(0, 0) scale(0.5);
+        opacity: 0;
+    }
+}
